@@ -120,6 +120,30 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:15px;border-top:1px soli
 footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
 footer a{text-decoration:none}footer a:hover{color:var(--primary)}
+/* v2.1 : vraies captures, bandeau de confiance, galerie */
+.phone{width:min(300px,78vw);margin:0 auto;border-radius:40px;padding:9px;background:#0F1420;box-shadow:0 24px 48px rgba(15,20,32,.18)}
+.phone img{display:block;width:100%;height:auto;border-radius:32px}
+.hero-shot{position:relative;padding:34px 0 30px}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(15,20,32,.12);white-space:nowrap}
+.chip b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px}
+.chip.c1{left:0;top:0}.chip.c1 b{background:var(--ok-bg);color:var(--ok)}
+.chip.c2{right:0;bottom:4%}.chip.c2 b{background:var(--ok-bg);color:var(--ok)}
+@media (max-width:420px){.chip{font-size:13px;padding:8px 10px}.chip.c1{left:-6px}.chip.c2{right:-6px}}
+.band{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:20px;align-items:center;background:var(--primary);color:#fff;border-radius:20px;padding:24px 28px;margin:8px 0 0}
+.band div{display:flex;flex-direction:column;gap:2px}
+.band b{font-size:28px;line-height:1.1}
+.band span{font-size:15px;opacity:.95}
+.band a{color:#fff;font-weight:600;text-decoration:none;border:2px solid #fff;border-radius:10px;padding:12px 16px;text-align:center;min-height:48px}
+.band a:hover{background:#fff;color:var(--primary)}
+@media (max-width:860px){.band{grid-template-columns:1fr;gap:16px;padding:22px}.band div{flex-direction:row;align-items:baseline;gap:12px}.band b{flex:none;min-width:96px;font-size:24px}}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;margin:0 -20px;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
+.shots figure{flex:none;width:min(260px,72vw);margin:0;scroll-snap-align:center}
+.shots .phone{width:100%;border-radius:34px;padding:7px;box-shadow:0 12px 28px rgba(15,20,32,.14)}
+.shots .phone img{border-radius:28px}
+.shots figcaption{margin-top:12px;font-size:15px;color:var(--ink2)}
+.shots figcaption b{display:block;color:var(--ink);font-size:17px}
+.note{font-size:14px;color:var(--muted);margin:4px 0 0}
+@media (max-width:560px){.feat article{display:grid;grid-template-columns:48px 1fr;column-gap:14px}.feat .ic{margin:0;grid-row:span 2}.feat h3{align-self:center}.feat p{grid-column:2}}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -127,7 +151,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--primary)}
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#"><img src="icon.svg" alt="" width="40" height="40">VillageLink</a>
-  <nav><a class="hide-m" href="#fonctions">Fonctions</a><a class="hide-m" href="#comment">Comment ça marche</a><a class="hide-m" href="#questions">Questions</a><a class="btn gold sm" href="https://app.villagelinkafrica.com/">Ouvrir l'application</a></nav>
+  <nav><a class="hide-m" href="#fonctions">Fonctions</a><a class="hide-m" href="#ecrans">Écrans</a><a class="hide-m" href="#comment">Comment ça marche</a><a class="hide-m" href="#questions">Questions</a><a class="btn gold sm" href="https://app.villagelinkafrica.com/">Ouvrir l'application</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -137,20 +161,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--primary)}
       <h1>La caisse du village, <em>visible par tous les membres.</em></h1>
       <p class="lead">Fini le cahier que personne ne voit et les soupçons à chaque AG. Avec VillageLink, le trésorier enregistre chaque cotisation, chaque membre reçoit son reçu sur WhatsApp, et tout le monde voit où va l'argent, depuis son téléphone.</p>
       <div class="ctas"><a class="btn gold" href="https://app.villagelinkafrica.com/">Créer mon association</a><a class="btn ghost" href="#comment">Voir comment ça marche</a></div>
-      <div class="proof"><span>Gratuit pendant la phase pilote</span><span>Aucun argent ne passe par l'application</span><span>Français et pular</span></div>
+      <div class="proof"><span>Essai gratuit 30 jours</span><span>Aucun argent ne passe par l'application</span><span>Français et pular</span></div>
     </div>
-    <div class="phone" aria-label="Aperçu de l'application">
-      <div class="screen">
-        <div class="s-head"><i>A</i><div><b>Ressortissants du village</b><span>Exemple d'association</span></div></div>
-        <div class="s-card"><small>Solde de la caisse</small><div class="s-big">1 245 000 <span>FCFA</span></div><span class="s-pill">+125 000</span> <small>reçus ce mois-ci</small></div>
-        <div class="s-acts"><div><i>+</i>Encaisser</div><div><i>↗</i>Dépense</div><div><i>✉</i>Relancer</div><div><i>▤</i>Rapport</div></div>
-        <div class="s-sheet">
-          <div class="s-row"><i>MB</i><b>Mamadou Bah</b><em style="color:var(--ok)">+5 000</em></div>
-          <div class="s-row"><i>IS</i><b>Ibrahima Sow</b><span class="r">Relancer</span></div>
-          <div class="s-row"><i>FD</i><b>Fatou Diallo</b><span class="r">Relancer</span></div>
-        </div>
-      </div>
+    <div class="hero-shot">
+      <div class="phone"><img src="img/ecran-accueil.webp" width="520" height="1125" alt="Écran d'accueil du président dans VillageLink : la caisse, les entrées et sorties du mois, une dépense à valider"></div>
+      <div class="chip c1"><b>✓</b> Cotisation reçue · +5 000 FCFA</div>
+      <div class="chip c2"><b>✓</b> Relance WhatsApp envoyée</div>
     </div>
+  </div>
+
+  <div class="band">
+    <div><b>0 FCFA</b><span>ne passe par VillageLink : vos membres paient comme d'habitude</span></div>
+    <div><b>100 %</b><span>des opérations visibles par tous les membres</span></div>
+    <div><b>Aucune</b><span>opération ne peut être effacée en cachette</span></div>
+    <a href="/securite.html">Sécurité et confiance →</a>
   </div>
 
   <section>
@@ -177,6 +201,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--primary)}
       <article class="glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/></svg></div><h3>Sections de la diaspora</h3><p>Dakar, Conakry, France : chaque section a son trésorier, et le bureau voit qui est à jour partout.</p></article>
       <article class="glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Réunions, votes, rapports</h3><p>Convocations, feuille de présence à imprimer, comptes rendus, votes en ligne, rapport du mois et de l'année, et export de vos données pour Excel.</p></article>
     </div>
+  </section>
+
+  <section id="ecrans">
+    <h2>Les vrais écrans de la plateforme.</h2>
+    <p class="sub">Pas une maquette : voici ce que voient le président, le trésorier et les membres. Faites glisser.</p>
+    <div class="shots">
+      <figure><div class="phone"><img src="img/ecran-cotisations.webp" width="520" height="1125" loading="lazy" alt="Écran Cotisations : 18 membres sur 24 ont payé ce mois-ci"></div><figcaption><b>Cotisations du mois</b>Qui a payé, combien il reste à encaisser.</figcaption></figure>
+      <figure><div class="phone"><img src="img/ecran-retards.webp" width="520" height="1125" loading="lazy" alt="Liste des membres en retard avec un bouton Relancer sur WhatsApp"></div><figcaption><b>Retardataires</b>Un bouton pour relancer chacun sur WhatsApp.</figcaption></figure>
+      <figure><div class="phone"><img src="img/ecran-depenses.webp" width="520" height="1125" loading="lazy" alt="Écran Dépenses à valider : le président approuve ou refuse"></div><figcaption><b>Dépenses à valider</b>Le président approuve avant que l'argent sorte.</figcaption></figure>
+      <figure><div class="phone"><img src="img/ecran-caisse.webp" width="520" height="1125" loading="lazy" alt="Écran Caisse : solde, entrées et sorties"></div><figcaption><b>Caisse</b>Le solde et chaque mouvement, visibles par tous.</figcaption></figure>
+    </div>
+    <p class="note">Captures réelles · données d'exemple</p>
   </section>
 
   <section>
@@ -212,7 +248,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--primary)}
     <h2>Questions fréquentes</h2>
     <div class="faq">
       <details class="glass"><summary>Est-ce que l'argent passe par VillageLink ?</summary><p>Non. Les membres paient comme d'habitude (Wave, Orange Money, espèces, virement). VillageLink sert à enregistrer, prouver et rendre visible ce qui a été reçu et dépensé.</p></details>
-      <details class="glass"><summary>Combien ça coûte ?</summary><p>C'est gratuit pendant la phase pilote. Si le service devient payant, les prix seront annoncés à l'avance et rien ne sera facturé sans votre accord.</p></details>
+      <details class="glass"><summary>Combien ça coûte ?</summary><p>Vous essayez gratuitement pendant 30 jours, avec toutes les fonctions. Ensuite, le prix dépend de la taille de l'association et s'affiche dans la plateforme avant tout paiement. Rien n'est prélevé automatiquement : c'est le bureau qui décide de payer.</p></details>
       <details class="glass"><summary>Les membres sans smartphone peuvent-ils être suivis ?</summary><p>Oui. Le trésorier enregistre leurs paiements, et le reçu peut être envoyé à un proche ou imprimé.</p></details>
       <details class="glass"><summary>Qui peut voir les comptes ?</summary><p>Seuls les membres validés de votre association. Les numéros de téléphone ne sont jamais publics. Seules les pages de projet que vous choisissez de publier sont visibles hors de l'association.</p></details>
       <details class="glass"><summary>Nos données sont-elles en sécurité ?</summary><p>Chaque membre ne voit que son association, et chaque rôle n'a que les droits prévus : seul le trésorier enregistre une dépense, seul le président change les rôles. Une opération ne peut être ni modifiée ni effacée. Vous pouvez aussi protéger l'application par un code sur votre téléphone. <a href="/securite.html">Tout savoir sur la sécurité</a>.</p></details>
